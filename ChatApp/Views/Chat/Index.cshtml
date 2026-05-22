@@ -1,0 +1,62 @@
+﻿@using ChatApp.Models.ViewModels
+@model ChatViewModel
+
+@{
+    ViewData["Title"] = "Chat";
+}
+<h1>Chat</h1>
+<div class="row">
+    <div class="col-md-4">
+        <h3>Korisnici (@Model.BrojKorisnika)</h3>
+        <div id="usersList" class="mt-3">
+
+            @foreach (var korisnik in Model.Korisnici)
+            {
+            <div class="card mb-2 shadow-sm user-card"
+                data-user-id="@korisnik.Id"
+                data-user-name="@(string.IsNullOrEmpty(korisnik.KorisnickoIme) ? korisnik.Email : korisnik.KorisnickoIme)"
+                style="cursor:pointer;">
+
+                <div class="card-body d-flex align-items-center">
+
+                    <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center me-3"
+                        style="width:45px; height:45px; font-weight:bold;">
+                        @(!string.IsNullOrEmpty(korisnik.KorisnickoIme)
+                                ? korisnik.KorisnickoIme.Substring(0, 1).ToUpper()
+                                : korisnik.Email.Substring(0, 1).ToUpper())
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">
+                            @korisnik.KorisnickoIme
+                        </div>
+
+                        <div class="text-muted small">
+                            @korisnik.Email
+                        </div>
+                    </div>
+
+                    <span class="badge bg-danger ms-auto d-none new-message-badge">
+                        New
+                    </span>
+
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+    <div class="col-md-8">
+        <input type="hidden" id="ulogovaniKorisnikId" value="@Model.UlogovaniKorisnikId" />
+        <div id="chatWithUserInfo" class="text-muted mb-2">
+            Izaberite korisnika za razgovor.
+        </div>
+        <div id="messagesList">
+        </div>
+
+        <div class="mt-3">
+            <input id="messageInput" class="form-control" placeholder="Unesite poruku..." />
+            <button id="sendButton" class="btn btn-primary mt-2">Posalji</button>
+        </div>
+    </div>
+</div>
+
